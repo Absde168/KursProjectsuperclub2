@@ -1,0 +1,174 @@
+﻿<UserControl x:Class="KursProjectSuperClub.View.ClientView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:KursProjectSuperClub.View"
+             xmlns:vm="clr-namespace:KursProjectSuperClub.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="900"
+             Style="{StaticResource Page_Style}">
+    <UserControl.DataContext>
+        <vm:ClientViewModel />
+    </UserControl.DataContext>
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Список клиентов" 
+                   Grid.Row="0" Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Left" Margin="5,8" Padding="3"
+                   Style="{StaticResource Text_Style}"/>
+
+        <TextBlock Text="Введите ID абонемента" 
+                   Grid.Row="1"
+                   Grid.Column="0" Margin="5,8" Padding="3" Style="{StaticResource Text_Style}"/>
+
+        <TextBlock Text="Введите имя" 
+                   Grid.Row="2"
+                   Grid.Column="0" Margin="5,8" Padding="3" Style="{StaticResource Text_Style}"/>
+
+        <TextBlock Text="Введите дату рождения" 
+                   Grid.Row="3"
+                   Grid.Column="0" Margin="5,8" Padding="3" Style="{StaticResource Text_Style}"/>
+
+        <TextBlock Text="Введите пол" 
+                   Grid.Row="4"
+                   Grid.Column="0" Margin="5,8" Padding="3" Style="{StaticResource Text_Style}"/>
+
+        <TextBlock Text="Введите контактные данные" 
+                   Grid.Row="5"
+                   Grid.Column="0" Margin="5,8" Padding="3" Style="{StaticResource Text_Style}"/>
+
+        <TextBlock Text="Введите группу здоровья" 
+                   Grid.Row="6"
+                   Grid.Column="0" Margin="5,8" Padding="3" Style="{StaticResource Text_Style}"/>
+
+        <TextBlock Text="Введите номер группы" 
+                   Grid.Row="7"
+                   Grid.Column="0" Margin="5,8" Padding="3" Style="{StaticResource Text_Style}"/>
+
+        <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" Grid.Column="1"
+                Grid.Row="1" Margin="5,8">
+            <TextBox Background="Transparent" Foreground="Black" Padding="3"
+                     BorderThickness="0" Name="txtSubscriptionId"
+                     Text="{Binding Path=CurrentClient.SubscriptionId, Mode=TwoWay}"
+                     Style="{StaticResource PlaceholderTextBoxStyle}"
+                     Tag="Введите ID абонемента"/>
+        </Border>
+
+        <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" Grid.Column="1"
+                Grid.Row="2" Margin="5,8">
+            <TextBox Background="Transparent" Foreground="Black" Padding="3"
+                     BorderThickness="0" Name="txtFullName"
+                     Text="{Binding Path=CurrentClient.FullName, Mode=TwoWay}"
+                     Style="{StaticResource PlaceholderTextBoxStyle}"
+                     Tag="Введите имя"/>
+        </Border>
+
+        <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" Grid.Column="1"
+                Grid.Row="3" Margin="5,8">
+            <DatePicker Background="Transparent" Foreground="Black" Padding="3"
+                        BorderThickness="0" Name="dpDateOfBirth"
+                        SelectedDate="{Binding Path=CurrentClient.DateOfBirth, Mode=TwoWay}"
+                        Style="{StaticResource DatePickerStyle}"/>
+        </Border>
+
+        <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" Grid.Column="1"
+                Grid.Row="4" Margin="5,8">
+            <ComboBox Background="Transparent" Foreground="Black" Padding="3"
+                      BorderThickness="0" Name="cmbGender"
+                      SelectedItem="{Binding Path=CurrentClient.Gender, Mode=TwoWay}"
+                      Style="{StaticResource ComboBoxStyle}">
+                <ComboBox.Items>
+                    <sys:String xmlns:sys="clr-namespace:System;assembly=mscorlib">Мужской</sys:String>
+                    <sys:String xmlns:sys="clr-namespace:System;assembly=mscorlib">Женский</sys:String>
+                </ComboBox.Items>
+            </ComboBox>
+        </Border>
+
+        <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" Grid.Column="1"
+                Grid.Row="5" Margin="5,8">
+            <TextBox Background="Transparent" Foreground="Black" Padding="3"
+                     BorderThickness="0" Name="txtContactInformation"
+                     Text="{Binding Path=CurrentClient.ContactInformation, Mode=TwoWay}"
+                     Style="{StaticResource PlaceholderTextBoxStyle}"
+                     Tag="Введите контактные данные"/>
+        </Border>
+
+        <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" Grid.Column="1"
+                Grid.Row="6" Margin="5,8">
+            <TextBox Background="Transparent" Foreground="Black" Padding="3"
+                     BorderThickness="0" Name="txtHealthGroup"
+                     Text="{Binding Path=CurrentClient.HealthGroup, Mode=TwoWay}"
+                     Style="{StaticResource PlaceholderTextBoxStyle}"
+                     Tag="Введите группу здоровья"/>
+        </Border>
+
+        <Border CornerRadius="5" BorderThickness="1" BorderBrush="Black" Grid.Column="1"
+                Grid.Row="7" Margin="5,8">
+            <TextBox Background="Transparent" Foreground="Black" Padding="3"
+                     BorderThickness="0" Name="txtGroupNumber"
+                     Text="{Binding Path=CurrentClient.GroupNumber, Mode=TwoWay}"
+                     Style="{StaticResource PlaceholderTextBoxStyle}"
+                     Tag="Введите номер группы"/>
+        </Border>
+
+        <StackPanel Orientation="Horizontal"
+                    Grid.Row="8"
+                    Grid.Column="1" Margin="5,8">
+            <Button Name="btnAdd" 
+                    Content="Добавить" Margin="5,8" Padding="3" 
+                    Command="{Binding Path=SaveCommand}"
+                    Style="{StaticResource BtnStyle}"/>
+            <Button Name="btnUpdate" 
+                    Content="Обновить" Margin="5,8" Padding="3"
+                    Command="{Binding Path=UpdateCommand}"
+                    Style="{StaticResource BtnStyle}"/>
+            <Button Name="btnDelete" 
+                    Content="Удалить" Margin="5,8" Padding="3"
+                    Command="{Binding Path=DeleteCommand}"
+                    Style="{StaticResource BtnStyle}"/>
+        </StackPanel>
+
+        <TextBlock Name="txtBlockMessage"
+                   Grid.Row="9"
+                   Grid.Column="1" Margin="5,8" Padding="3" Foreground="Red"
+                   Text="{Binding Path=Message}" Style="{StaticResource Text_Style}" 
+                   />
+
+        <DataGrid Name="dgClients"
+                  AutoGenerateColumns="False"
+                  Grid.Row="10"
+                  Grid.Column="0" Margin="5,8" Padding="3" Grid.ColumnSpan="2"
+                  ItemsSource="{Binding Path=ClientList, Mode=TwoWay}" SelectedItem="{Binding CurrentClient}"
+                  Style="{StaticResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID Абонемента" Width="*" Binding="{Binding Path=SubscriptionId}"/>
+                <DataGridTextColumn Header="ФИО" Width="*" Binding="{Binding Path=FullName}"/>
+                <DataGridTextColumn Header="Дата рождения" Width="*" Binding="{Binding Path=DateOfBirth, StringFormat=\{0:dd.MM.yyyy\}}"/>
+                <DataGridTextColumn Header="Пол" Width="*" Binding="{Binding Path=Gender}"/>
+                <DataGridTextColumn Header="Контактные данные" Width="*" Binding="{Binding Path=ContactInformation}"/>
+                <DataGridTextColumn Header="Группа здоровья" Width="*" Binding="{Binding Path=HealthGroup}"/>
+                <DataGridTextColumn Header="Номер группы" Width="*" Binding="{Binding Path=GroupNumber}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
